@@ -1,0 +1,11 @@
+Flask
+flask-cors
+tensorflow
+numpy
+pandas
+scikit-learn
+deep-translator
+langdetect
+matplotlib
+seaborn
+keras

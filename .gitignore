@@ -1,0 +1,29 @@
+# Firebase - إخفاء ملف الإعدادات الحقيقي
+firebase-config.js
+
+# ملفات بايثون المترجمة
+__pycache__/
+*.pyc
+*.pyo
+
+# البيئة الافتراضية (Virtual Environment)
+venv/
+env/
+.venv/
+
+# متغيرات البيئة (تحتوي عادةً على أسرار)
+.env
+
+# ملفات النظام
+.DS_Store
+Thumbs.db
+
+# ملفات Firebase Admin SDK (إذا وُجدت)
+serviceAccountKey.json
+*serviceAccount*.json
+
+# مجلدات التبعيات (Node modules لو أضفت أدوات أمامية لاحقاً)
+node_modules/
+
+# ملفات مؤقتة أو سجلات
+*.log

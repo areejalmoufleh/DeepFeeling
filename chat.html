@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مشاعري - الرئيسية</title>
+    <style>
+        body {
+            font-family: "Tajawal", sans-serif;
+            background-image: url('1.jpg'); /* استبدل background.jpg برابط الصورة */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            padding: 20px;
+            color: white; /* تغيير لون النص ليكون واضحًا */
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5); /* إضافة ظل للنص */
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        h1 {
+            font-size: 36px;
+            color: #ffffff;
+            margin-bottom: 20px;
+            animation: slideIn 1s ease-out;
+        }
+
+        p {
+            font-size: 20px;
+            color: #f0f0f0;
+            margin-bottom: 30px;
+        }
+
+        button {
+            background: rgba(95, 112, 131, 0.9);
+            color: white;
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        button:hover {
+            background-color: rgba(150, 166, 184, 0.9);
+            transform: scale(1.05);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <h1>مرحبًا بك في موقع مشاعري</h1>
+    <p>اضغط هنا للبدء في مشاركة مشاعرك.</p>
+    <a href="emotion.html">
+        <button>ابدأ الآن</button>
+    </a>
+</body>
+</html>

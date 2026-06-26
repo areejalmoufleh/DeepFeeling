@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - مشاعري</title>
+    <script type="module">
+        // استيراد Firebase
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.6.10/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/9.6.10/firebase-auth.js";
+        // استيراد الإعدادات من الملف الخارجي
+        import { firebaseConfig } from "./firebase-config.js";
+
+        // تهيئة Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        // وظيفة تسجيل الدخول
+        window.loginUser = function() {
+            const email = document.getElementById("emailInput").value;
+            const password = document.getElementById("passwordInput").value;
+            const messageBox = document.getElementById("message");
+
+            if (email.trim() === "" || password.trim() === "") {
+                messageBox.innerHTML = "❌ الرجاء إدخال البريد الإلكتروني وكلمة المرور.";
+                messageBox.style.color = "red";
+                return;
+            }
+
+            signInWithEmailAndPassword(auth, email, password)
+                .then((userCredential) => {
+                    messageBox.innerHTML = "✅ تسجيل الدخول ناجح، جاري التوجيه...";
+                    messageBox.style.color = "green";
+                    console.log(userCredential.user);
+                    setTimeout(() => { window.location.href = "chat.html"; }, 2000);
+                })
+                .catch((error) => {
+                    messageBox.innerHTML = `❌ خطأ: ${error.message}`;
+                    messageBox.style.color = "red";
+                });
+        };
+    </script>
+    <style>
+        body {
+            font-family: "Tajawal", sans-serif;
+            background-color: #aebacc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: #ffffff;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+        h2 {
+            margin-bottom: 1rem;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        button {
+            background-color: #9ba9b8;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        p {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>تسجيل الدخول</h2>
+        <input type="email" id="emailInput" placeholder="البريد الإلكتروني">
+        <input type="password" id="passwordInput" placeholder="كلمة المرور">
+        <button onclick="loginUser()">دخول</button>
+        <p id="message"></p>
+        <p>ليس لديك حساب؟ <a href="register.html">أنشئ حساب جديد</a></p>
+    </div>
+
+</body>
+</html>

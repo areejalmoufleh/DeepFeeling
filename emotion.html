@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدخال المشاعر</title>
+    <script src="https://www.gstatic.com/firebasejs/10.4.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.4.0/firebase-auth.js"></script>
+    <style>
+        body {
+            font-family: "Tajawal", sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color:#aebacc; 
+            height: 100vh;
+            padding: 20px;
+            margin: 0;
+        }
+        h1 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .chat-box {
+            border: 1px solid #ddd;
+            padding: 10px;
+            height: 300px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            width: 100%;
+            border-radius: 5px;
+            background-image: url('2.jpg'); 
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .message {
+            padding: 10px;
+            margin-bottom: 5px;
+            border-radius: 5px;
+            max-width: 80%;
+            word-wrap: break-word;
+            background: rgba(255, 255, 255, 0.8); 
+        }
+        .user {
+            background: rgba(100, 146, 196, 0.9);
+            color: white;
+            text-align: right;
+            align-self: flex-end;
+        }
+        .bot {
+            background: rgba(200, 200, 200, 0.8);
+            text-align: left;
+            align-self: flex-start;
+        }
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            margin-bottom: 20px;
+            font-size: 16px;
+            resize: none;
+        }
+        button {
+            background: #5a7592;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            max-width: 200px;
+        }
+        button:hover {
+            background-color: #6d7e91;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>اكتب مشاعرك</h1>
+    <div class="container">
+        <div id="chatContainer" class="chat-box"></div>
+        <textarea id="emotionInput" maxlength="50" placeholder="اكتب مشاعرك هنا..."></textarea>
+        <button onclick="sendEmotion()">إرسال</button>
+    </div>
+    <script>
+        // استرجاع عدد الرسائل السابقة أو بدء العداد من الصفر
+        let messageCount = parseInt(localStorage.getItem("messageCount")) || 0;
+    
+        // إعادة تعيين العداد عند تحميل الصفحة إذا أراد المستخدم البدء من جديد
+        if (!sessionStorage.getItem("sessionStarted")) {
+            messageCount = 0;
+            localStorage.setItem("messageCount", messageCount);
+            sessionStorage.setItem("sessionStarted", "true");  // علامة لجلسة جديدة
+        }
+    
+        function sendEmotion() {
+            const text = document.getElementById("emotionInput").value;
+            if (!text.trim()) return;
+    
+            // زيادة عدد الرسائل
+            messageCount++;
+            localStorage.setItem("messageCount", messageCount);
+    
+            // إذا وصلت الرسائل إلى 4، الانتقال إلى صفحة التسجيل وإعادة ضبط العداد
+            if (messageCount >= 4) {
+                localStorage.removeItem("messageCount");  // تصفير العداد
+                window.location.href = "register.html";
+                return;
+            }
+    
+            document.getElementById("emotionInput").value = "";
+            displayMessage(text, "user");
+    
+            fetch("http://127.0.0.1:5000/predict", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ text })
+            })
+            .then(response => response.json())
+            .then(data => {
+                displayMessage(data.advice, "bot");
+                localStorage.setItem("result", data.advice);  // حفظ النتيجة
+                window.location.href = "result.html";  // الانتقال إلى صفحة النتيجة
+            })
+            .catch(() => displayMessage("⚠️ تعذر الاتصال بالخادم", "bot"));
+        }
+    
+        function displayMessage(message, sender) {
+            const messageElement = document.createElement("div");
+            messageElement.classList.add("message", sender);
+            messageElement.textContent = message;
+            document.getElementById("chatContainer").appendChild(messageElement);
+            document.getElementById("chatContainer").scrollTop = document.getElementById("chatContainer").scrollHeight;
+        }
+    </script>
+    
+</body>
+</html>
